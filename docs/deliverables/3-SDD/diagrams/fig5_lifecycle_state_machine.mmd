@@ -1,0 +1,26 @@
+stateDiagram-v2
+    direction TB
+    [*] --> Offline
+    Offline --> Initializing : launch
+    state Initializing {
+        direction LR
+        OpenStorage --> LoadConfiguration
+        LoadConfiguration --> RegisterRulesAndStrategy
+        RegisterRulesAndStrategy --> SubscribeObservers
+        SubscribeObservers --> RestoreActuatorStates
+    }
+    Initializing --> Offline : configuration corrupt / error logged
+    Initializing --> Operational : start-up complete
+    state Operational {
+        direction LR
+        [*] --> Ready
+        Ready --> Running : start() [operator authenticated]
+        Running --> Paused : pause()
+        Paused --> Running : start()
+        Paused --> Paused : stepForward(deltaSec)
+        Running --> Degraded : storage write failure
+        Degraded --> Running : storage restored
+    }
+    Operational --> ShuttingDown : shutdown [SYSTEM_ADMINISTRATOR]
+    ShuttingDown --> Offline : buffers flushed, sessions closed
+    Offline --> [*]
