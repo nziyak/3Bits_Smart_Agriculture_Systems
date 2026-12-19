@@ -126,13 +126,16 @@ The system follows a modular multi-tier architecture to ensure high cohesion and
 .
 |-- docs/
 |   |-- deliverables/
-|   |   |-- 1-requirements-analysis/
-|   |   |   |-- RAD.md                       # Requirements Analysis Document (Deliverable #1)
-|   |   |   |-- 3Bits_RAD_Deliverable1.pdf   # Formatted RAD for submission
-|   |   |   `-- *.pdf                        # Course assignment brief and RAD template
-|   |   `-- 2- UMLs/                         # RAD section sources (scenarios, UML models, mock-ups, glossary, priority, traceability)
-|   `-- project-definition/            # Formal project specification and requirements
-`-- README.md                          # Project documentation and architectural overview
+|   |   |-- 1-Requirements-Analysis/
+|   |   |   |-- 3Bits_RAD_Deliverable1.docx  # Requirements Analysis Document (Deliverable #1), course template
+|   |   |   `-- 3Bits_RAD_Deliverable1.pdf   # Submitted PDF of the RAD
+|   |   |-- 2- UMLs/                         # RAD section sources (scenarios, UML models, mock-ups, glossary, priority, traceability)
+|   |   `-- 3-SDD/
+|   |       |-- 3Bits_SDD_Deliverable2.docx  # Software Design Document (Deliverable #2)
+|   |       |-- diagrams/                    # SDD UML diagrams (architecture, package, class, lifecycle state machine)
+|   |       `-- *.docx, *.pdf                # Course SDD template and assignment brief
+|   `-- project-definition/                  # Formal project specification and requirements
+`-- README.md                                # Project documentation and architectural overview
 ```
 
 ---
