@@ -1,0 +1,27 @@
+digraph DataModel {
+ graph [rankdir=TB, bgcolor="white", pad=0.10, nodesep=0.25, ranksep=0.48, dpi=240, fontname="Arial", splines=polyline, newrank=true];
+ node [shape=plain, fontname="Arial", fontsize=11];
+ edge [dir=none, color="#44627A", fontname="Arial", fontsize=9, penwidth=1.2, labeldistance=1.2];
+ greenhouse [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#456986"><TR><TD BGCOLOR="#D7E7F4"><B>Greenhouse</B></TD></TR><TR><TD ALIGN="LEFT">PK greenhouse_id<BR ALIGN="LEFT"/>name, location</TD></TR></TABLE>>];
+ settings [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#456986"><TR><TD BGCOLOR="#D7E7F4"><B>SystemConfig</B></TD></TR><TR><TD ALIGN="LEFT">PK config_id<BR ALIGN="LEFT"/>active_strategy<BR ALIGN="LEFT"/>virtual_time, time_scale</TD></TR></TABLE>>];
+ zone [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#456986"><TR><TD BGCOLOR="#D7E7F4"><B>Zone</B></TD></TR><TR><TD ALIGN="LEFT">PK zone_id<BR ALIGN="LEFT"/>FK greenhouse_id<BR ALIGN="LEFT"/>FK parent_zone_id → Zone<BR ALIGN="LEFT"/>crop_type, target ranges</TD></TR></TABLE>>];
+ sensor [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#456986"><TR><TD BGCOLOR="#D7E7F4"><B>Sensor</B></TD></TR><TR><TD ALIGN="LEFT">PK sensor_id<BR ALIGN="LEFT"/>FK zone_id<BR ALIGN="LEFT"/>sensor_type, unit<BR ALIGN="LEFT"/>type parameters</TD></TR></TABLE>>];
+ actuator [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#456986"><TR><TD BGCOLOR="#D7E7F4"><B>Actuator</B></TD></TR><TR><TD ALIGN="LEFT">PK actuator_id<BR ALIGN="LEFT"/>FK zone_id<BR ALIGN="LEFT"/>actuator_type<BR ALIGN="LEFT"/>type parameters</TD></TR></TABLE>>];
+ rule [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#456986"><TR><TD BGCOLOR="#D7E7F4"><B>Rule</B></TD></TR><TR><TD ALIGN="LEFT">PK rule_id<BR ALIGN="LEFT"/>FK zone_id<BR ALIGN="LEFT"/>FK parent_rule_id → Rule<BR ALIGN="LEFT"/>FK target_actuator_id → Actuator<BR ALIGN="LEFT"/>rule_type, condition, action</TD></TR></TABLE>>];
+ telemetry [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#557B66"><TR><TD BGCOLOR="#E1F0E6"><B>TelemetryRecord</B></TD></TR><TR><TD ALIGN="LEFT">PK event_id<BR ALIGN="LEFT"/>FK sensor_id<BR ALIGN="LEFT"/>FK zone_id → Zone (at capture)<BR ALIGN="LEFT"/>value, unit, timestamps</TD></TR></TABLE>>];
+ audit [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#557B66"><TR><TD BGCOLOR="#E1F0E6"><B>AuditLogEntry</B></TD></TR><TR><TD ALIGN="LEFT">PK entry_id<BR ALIGN="LEFT"/>FK actuator_id (opt.)<BR ALIGN="LEFT"/>FK user_id → UserAccount<BR ALIGN="LEFT"/>FK rule_id → Rule<BR ALIGN="LEFT"/>action, outcome, provenance<BR ALIGN="LEFT"/>resulting mode/state, timestamps</TD></TR></TABLE>>];
+ alert [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#557B66"><TR><TD BGCOLOR="#E1F0E6"><B>Alert</B></TD></TR><TR><TD ALIGN="LEFT">PK alert_id<BR ALIGN="LEFT"/>FK zone_id → Zone (opt.)<BR ALIGN="LEFT"/>FK acknowledged_by → UserAccount<BR ALIGN="LEFT"/>severity, message, timestamps</TD></TR></TABLE>>];
+ account [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#96723A"><TR><TD BGCOLOR="#F6E9CD"><B>UserAccount</B></TD></TR><TR><TD ALIGN="LEFT">PK user_id<BR ALIGN="LEFT"/>username (unique)<BR ALIGN="LEFT"/>password_hash, role</TD></TR></TABLE>>];
+ {rank=same; greenhouse; settings; account}
+ {rank=same; zone}
+ {rank=same; sensor; actuator; rule}
+ {rank=same; telemetry; audit; alert}
+ greenhouse -> zone [taillabel="1",headlabel="0..*"];
+ zone -> sensor [taillabel="1",headlabel="0..*"];
+ zone -> actuator [taillabel="1",headlabel="0..*"];
+ zone -> rule [taillabel="1",headlabel="0..*"];
+ sensor -> telemetry [taillabel="1",headlabel="0..*"];
+ actuator -> audit [taillabel="0..1",headlabel="0..*"];
+ account -> alert [taillabel="0..1",headlabel="0..*",constraint=false];
+ greenhouse -> settings [style=invis]; settings -> account [style=invis];
+}

@@ -1,0 +1,28 @@
+digraph Deployment {
+ graph [rankdir=TB, bgcolor="white", pad=0.18, nodesep=0.36, ranksep=0.55, fontname="Arial", dpi=220, splines=ortho];
+ node [fontname="Arial", fontsize=13, shape=box3d, style=filled, fillcolor="#F2F6FB", color="#254764", penwidth=1.4, margin="0.12,0.10"];
+ edge [dir=none, color="#254764", fontname="Arial", fontsize=11, penwidth=1.4];
+ client [label=<
+ <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="4" CELLPADDING="4">
+ <TR><TD><FONT POINT-SIZE="11">«device»</FONT><BR/><B>Operator Workstation</B></TD></TR>
+ <TR><TD BORDER="1" COLOR="#71859B" BGCOLOR="white"><FONT POINT-SIZE="11">«executionEnvironment»</FONT><BR/><B>Web Browser</B><BR/><FONT POINT-SIZE="10">«artifact» Dashboard web assets<BR/>ZoneView, AlertPanel, ControlConsole (views)</FONT></TD></TR>
+ </TABLE>>];
+ app [label=<
+ <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="4" CELLPADDING="4">
+ <TR><TD><FONT POINT-SIZE="11">«device»</FONT><BR/><B>Local Application / Simulation Host</B></TD></TR>
+ <TR><TD BORDER="1" COLOR="#71859B" BGCOLOR="white"><FONT POINT-SIZE="11">«executionEnvironment»</FONT><BR/><B>Java Runtime / Web Server</B><BR/><FONT POINT-SIZE="10">«artifact» 3bits-core.jar</FONT></TD></TR>
+ <TR><TD><TABLE BORDER="0" CELLBORDER="1" COLOR="#B5C4D2" CELLSPACING="3" CELLPADDING="6">
+ <TR><TD BGCOLOR="#EAF1FA">PresentationSubsystem<BR/><FONT POINT-SIZE="9">SystemFacade, DashboardUI (observer)</FONT></TD><TD BGCOLOR="#EAF1FA">SecuritySubsystem</TD></TR>
+ <TR><TD>EventAndAlertSubsystem</TD><TD>RuleEngineSubsystem</TD></TR>
+ <TR><TD>ControlStrategySubsystem</TD><TD>GreenhouseDomainSubsystem</TD></TR>
+ <TR><TD>SimulationSubsystem</TD><TD>PersistenceSubsystem</TD></TR>
+ </TABLE></TD></TR>
+ </TABLE>>];
+ db [label=<
+ <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="4" CELLPADDING="4">
+ <TR><TD><FONT POINT-SIZE="11">«device»</FONT><BR/><B>Local Database Host</B></TD></TR>
+ <TR><TD BORDER="1" COLOR="#71859B" BGCOLOR="white"><FONT POINT-SIZE="11">«executionEnvironment»</FONT><BR/><B>Relational DBMS</B><BR/><FONT POINT-SIZE="10">«artifact» 3Bits database schema<BR/>Configuration, telemetry, alerts, audit, accounts</FONT></TD></TR>
+ </TABLE>>];
+ client -> app [xlabel=" HTTPS requests / secure WebSocket "];
+ app -> db [xlabel=" JDBC / private database connection "];
+}
